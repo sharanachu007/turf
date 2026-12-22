@@ -27,7 +27,19 @@
 
     <h3>Total Amount: ₹{{ amount }}</h3>
 
-    <button>Proceed to Payment</button>
+    <form method="POST" action="{% url 'payment' %}">
+
+    {% csrf_token %}
+
+    <input type="hidden" name="turf_name" value="{{ turf_name }}">
+
+    <input type="hidden" name="booking_date" value="{{ booking_date }}">
+
+    <input type="hidden" name="time_slot" value="{{ time_slot }}">
+
+    <button type="submit">Proceed to Payment</button>
+
+    </form>
 
     <br><br>
 

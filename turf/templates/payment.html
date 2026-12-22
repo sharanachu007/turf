@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+</head>
+<body>
+
+    <h2>Payment</h2>
+    <hr>
+
+    <h3>Booking Summary</h3>
+
+    <p>Customer: {{ request.user.username }}</p>
+    <p>Turf Name: {{ turf_name }}</p>
+    <p>Booking Date: {{ booking_date }}</p>
+    <p>Time Slot: {{ time_slot }}</p>
+    <p>Duration: 1 Hour</p>
+
+    <hr>
+
+    <h3>Payment Details</h3>
+
+    <p>Booking Amount: ₹{{ amount }}</p>
+    <p>Convenience Fee: ₹0</p>
+    <p>Discount: ₹0</p>
+
+    <h3>Total Amount: ₹{{ amount }}</h3>
+
+    <hr>
+
+    <h3>Select Payment Method</h3>
+
+    <form onsubmit="return makePayment()">
+
+        <input type="radio" name="method" value="UPI" required>
+        UPI (Google Pay, PhonePe, Paytm)
+
+        <br><br>
+
+        <input type="radio" name="method" value="Card">
+        Debit / Credit Card
+
+        <br><br>
+
+        <input type="radio" name="method" value="Net Banking">
+        Net Banking
+
+        <br><br>
+
+        <button type="submit">Pay ₹{{ amount }}</button>
+
+    </form>
+
+    <p>Demo payment only. No actual money will be deducted.</p>
+
+    <a href="{% url 'view_slots' turf_name %}">
+        Change Slot
+    </a>
+
+    <script>
+        function makePayment() {
+            alert("Demo payment successful!");
+            return false;
+        }
+    </script>
+
+</body>
+</html>
