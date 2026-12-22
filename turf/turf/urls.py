@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from authentication.views import register, login_view, dashboard, logout_view
+from authentication.views import  register, login_view, dashboard, logout_view, owner_dashboard, add_turf, manage_turf,manage_slots, admin_dashboard, browse_turfs,my_bookings, weekend_challenge, notifications, my_profile, view_slots,booking_confirmation
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -24,5 +24,17 @@ urlpatterns = [
     path('register/', register, name='register'),
     path('login/', login_view, name='login'),
     path('dashboard/', dashboard, name='dashboard'),
+    path('owner-dashboard/', owner_dashboard, name='owner_dashboard'),
     path('logout/', logout_view, name='logout'),
+    path('add-turf/', add_turf, name='add_turf'),
+    path('manage-turf/', manage_turf, name='manage_turf'),
+    path('manage-slots/', manage_slots, name='manage_slots'),
+    path('admin-dashboard/', admin_dashboard, name='admin_dashboard'),
+    path('browse-turfs/', browse_turfs, name='browse_turfs'),
+    path('my-bookings/', my_bookings, name='my_bookings'),
+    path('weekend-challenge/', weekend_challenge, name='weekend_challenge'),
+    path('notifications/', notifications, name='notifications'),
+    path('my-profile/', my_profile, name='my_profile'),
+    path('view-slots/<str:turf_name>/', view_slots, name='view_slots'),
+    path('booking-confirmation/', booking_confirmation, name='booking_confirmation')
 ]

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Time Slots</title>
+</head>
+<body>
+
+    <h2>Manage Time Slots</h2>
+
+    <label>Select Turf:</label>
+    <select>
+        <option>Green Arena</option>
+        <option>Sports Hub</option>
+        <option>Goal Arena</option>
+    </select>
+
+    <br><br>
+
+    <label>Select Date:</label>
+    <input type="date">
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Time Slot</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>06:00 AM - 07:00 AM</td>
+            <td>₹800</td>
+            <td>Available</td>
+            <td><button>Block</button></td>
+        </tr>
+
+        <tr>
+            <td>07:00 AM - 08:00 AM</td>
+            <td>₹800</td>
+            <td>Booked</td>
+            <td><button disabled>Booked</button></td>
+        </tr>
+
+        <tr>
+            <td>08:00 AM - 09:00 AM</td>
+            <td>₹1000</td>
+            <td>Available</td>
+            <td><button>Block</button></td>
+        </tr>
+
+        <tr>
+            <td>05:00 PM - 06:00 PM</td>
+            <td>₹1500</td>
+            <td>Booked</td>
+            <td><button disabled>Booked</button></td>
+        </tr>
+
+        <tr>
+            <td>06:00 PM - 07:00 PM</td>
+            <td>₹1500</td>
+            <td>Blocked</td>
+            <td><button>Unblock</button></td>
+        </tr>
+    </table>
+
+    <br>
+    <a href="{% url 'owner_dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>

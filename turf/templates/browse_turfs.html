@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browse Turfs</title>
+</head>
+<body>
+
+    <h2>Available Turfs</h2>
+
+    <h3>Green Arena</h3>
+    <p>Location: Aluva</p>
+    <p>Sport: Football</p>
+    <p>Price: ₹1000 per hour</p>
+    <form action="{% url 'view_slots' 'Green Arena' %}" method="GET">
+    <button type="submit">View Slots</button>
+    </form>
+
+
+    <hr>
+
+    <h3>Sports Hub</h3>
+    <p>Location: Kakkanad</p>
+    <p>Sport: Cricket</p>
+    <p>Price: ₹1500 per hour</p>
+    <form action="{% url 'view_slots' 'Sports Hub' %}" method="GET">
+    <button type="submit">View Slots</button>
+    </form>
+    
+
+    <hr>
+
+    <h3>Goal Arena</h3>
+    <p>Location: Edappally</p>
+    <p>Sport: Football</p>
+    <p>Price: ₹1200 per hour</p>
+    <form action="{% url 'view_slots' 'Goal Arena' %}" method="GET">
+    <button type="submit">View Slots</button>
+    </form>
+   
+
+    <br><br>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>

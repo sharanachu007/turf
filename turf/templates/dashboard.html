@@ -1,19 +1,40 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Dashboard</title>
+    <title>User Dashboard</title>
 </head>
-<form method="POST" action="{% url 'logout' %}">
-    {% csrf_token %}
-    <button type="submit">Logout</button>
-</form>
 <body>
 
-    <h2>Dashboard</h2>
+    <h2>User Dashboard</h2>
 
     <h3>Welcome, {{ request.user.username }}</h3>
 
     <p>Turf and Sports Ground Booking System</p>
+
+    <hr>
+
+    <form action="{% url 'browse_turfs' %}" method="GET">
+    <button type="submit">Browse Turfs</button>
+    </form>
+    <form action="{% url 'my_bookings' %}" method="GET">
+    <button type="submit">My Bookings</button>
+    </form>
+    <form action="{% url 'weekend_challenge' %}" method="GET">
+    <button type="submit">Weekend Challenge</button>
+    </form>
+    <form action="{% url 'notifications' %}" method="GET">
+    <button type="submit">Notifications</button>
+    </form>
+    <form action="{% url 'my_profile' %}" method="GET">
+    <button type="submit">My Profile</button>
+    </form>
+
+    <br><br>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
 
 </body>
 </html>

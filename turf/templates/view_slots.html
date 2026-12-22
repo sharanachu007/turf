@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Slots</title>
+
+    <style>
+        .slot {
+            padding: 12px;
+            margin: 5px;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .available {
+            background-color: green;
+        }
+
+        .booked {
+            background-color: red;
+            cursor: not-allowed;
+        }
+
+        .selected {
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>{{ turf_name }}</h2>
+
+    <h3>Select Date</h3>
+    <input type="date" id="booking_date" required>
+
+    <h3>Morning Slots</h3>
+
+    <button class="slot available" onclick="selectSlot(this)">
+        6 AM - 7 AM
+    </button>
+
+    <button class="slot booked" disabled>
+        7 AM - 8 AM
+    </button>
+
+    <button class="slot available" onclick="selectSlot(this)">
+        8 AM - 9 AM
+    </button>
+
+    <h3>Evening Slots</h3>
+
+    <button class="slot available" onclick="selectSlot(this)">
+        5 PM - 6 PM
+    </button>
+
+    <button class="slot booked" disabled>
+        6 PM - 7 PM
+    </button>
+
+    <button class="slot available" onclick="selectSlot(this)">
+        7 PM - 8 PM
+    </button>
+
+    <p id="selected_slot">Selected Slot: None</p>
+
+    <form method="POST" action="{% url 'booking_confirmation' %}">
+
+    {% csrf_token %}
+
+    <input type="hidden" name="turf_name" value="{{ turf_name }}">
+
+    <input type="hidden" name="booking_date" id="selected_date">
+
+    <input type="hidden" name="time_slot" id="time_slot">
+
+    <button type="submit" onclick="return validateBooking()">
+        Proceed to Booking
+    </button>
+
+    </form>
+
+    <br><br>
+
+    <a href="{% url 'browse_turfs' %}">Back to Browse Turfs</a>
+
+    <script>
+
+    function selectSlot(button) {
+
+        document.querySelectorAll('.available').forEach(function(slot) {
+            slot.classList.remove('selected');
+        });
+
+        button.classList.add('selected');
+
+        document.getElementById('selected_slot').innerText =
+            "Selected Slot: " + button.innerText;
+
+        document.getElementById('time_slot').value =
+            button.innerText.trim();
+    }
+
+    function validateBooking() {
+
+        let date = document.getElementById('booking_date').value;
+        let slot = document.getElementById('time_slot').value;
+
+        if (date === "") {
+            alert("Please select a date");
+            return false;
+        }
+
+        if (slot === "") {
+            alert("Please select a time slot");
+            return false;
+        }
+
+        document.getElementById('selected_date').value = date;
+
+        return true;
+    }
+
+</script>
+
+</body>
+</html>

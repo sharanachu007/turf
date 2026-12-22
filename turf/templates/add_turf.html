@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Turf</title>
+</head>
+<body>
+
+    <h2>Add New Turf</h2>
+
+    <form>
+        <label>Turf Name:</label>
+        <input type="text" placeholder="Enter turf name">
+        <br><br>
+
+        <label>Location:</label>
+        <input type="text" placeholder="Enter location">
+        <br><br>
+
+        <label>Sport Type:</label>
+        <select>
+            <option>Football</option>
+            <option>Cricket</option>
+            <option>Badminton</option>
+        </select>
+        <br><br>
+
+        <label>Price per Hour:</label>
+        <input type="number" placeholder="Enter price">
+        <br><br>
+
+        <label>Opening Time:</label>
+        <input type="time">
+        <br><br>
+
+        <label>Closing Time:</label>
+        <input type="time">
+        <br><br>
+
+        <label>Turf Image:</label>
+        <input type="file" accept="image/*">
+        <br><br>
+
+        <label>Description:</label>
+        <textarea></textarea>
+        <br><br>
+
+        <button type="button">Add Turf</button>
+    </form>
+
+    <br>
+    <a href="{% url 'owner_dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>

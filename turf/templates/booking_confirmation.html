@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmation</title>
+</head>
+<body>
+
+    <h2>Booking Confirmation</h2>
+
+    <hr>
+
+    <h3>Customer Details</h3>
+
+    <p>Name: {{ request.user.username }}</p>
+    <p>Email: {{ request.user.email }}</p>
+
+    <hr>
+
+    <h3>Booking Details</h3>
+
+    <p>Turf Name: {{ turf_name }}</p>
+    <p>Booking Date: {{ booking_date }}</p>
+    <p>Time Slot: {{ time_slot }}</p>
+    <p>Duration: 1 Hour</p>
+
+    <hr>
+
+    <h3>Total Amount: ₹{{ amount }}</h3>
+
+    <button>Proceed to Payment</button>
+
+    <br><br>
+
+    <a href="{% url 'view_slots' turf_name %}">
+        Change Slot
+    </a>
+
+</body>
+</html>
