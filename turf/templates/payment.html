@@ -30,7 +30,15 @@
 
     <h3>Select Payment Method</h3>
 
-    <form onsubmit="return makePayment()">
+    <form method="POST" action="{% url 'booking_success' %}">
+
+    {% csrf_token %}
+
+    <input type="hidden" name="turf_name" value="{{ turf_name }}">
+
+    <input type="hidden" name="booking_date" value="{{ booking_date }}">
+
+    <input type="hidden" name="time_slot" value="{{ time_slot }}">
 
         <input type="radio" name="method" value="UPI" required>
         UPI (Google Pay, PhonePe, Paytm)
@@ -57,12 +65,7 @@
         Change Slot
     </a>
 
-    <script>
-        function makePayment() {
-            alert("Demo payment successful!");
-            return false;
-        }
-    </script>
+  
 
 </body>
 </html>
