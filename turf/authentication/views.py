@@ -39,7 +39,13 @@ def register(request):
 
         Profile.objects.create(user=user, role=role)
 
+        if role == 'owner':
+         auth_login(request, user)
+         return redirect('add_turf')
+
         return redirect('login')
+
+      
 
     return render(request, 'register.html')
 
