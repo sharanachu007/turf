@@ -4,6 +4,9 @@ from django.contrib.auth import authenticate, login as auth_login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout as auth_logout
 from .models import Profile
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError
+from django.contrib import messages
 
 
 
@@ -143,6 +146,58 @@ def notifications(request):
 def my_profile(request):
     return render(request, 'my_profile.html')
 
+
+@login_required(login_url='login')
+def edit_profile(request):
+
+    user = request.user
+
+    if request.method == 'POST':
+
+        username = request.POST.get('username', '').strip()
+        first_name = request.POST.get('first_name', '').strip()
+        last_name = request.POST.get('last_name', '').strip()
+        email = request.POST.get('email', '').strip()
+
+        if not username or not email:
+            return render(request, 'edit_profile.html', {
+                'error': 'Username and email are required'
+            })
+
+        if User.objects.filter(
+            username=username
+        ).exclude(id=user.id).exists():
+
+            return render(request, 'edit_profile.html', {
+                'error': 'Username already exists'
+            })
+
+        user.username = username
+        user.first_name = first_name
+        user.last_name = last_name
+        user.email = email
+
+        try:
+            user.full_clean()
+            user.save()
+        except ValidationError as e:
+            user.refresh_from_db()
+            return render(request, 'edit_profile.html', {
+                'error': ' '.join(e.messages)
+            })
+        except IntegrityError:
+            user.refresh_from_db()
+            return render(request, 'edit_profile.html', {
+                'error': 'Unable to save. Please try another username.'
+            })
+
+        messages.success(request, 'Profile updated successfully')
+
+        return redirect('my_profile')
+
+    return render(request, 'edit_profile.html')
+
+
 @login_required(login_url='login')
 def view_slots(request, turf_name):
     return render(request, 'view_slots.html', {
@@ -239,3 +294,7 @@ def booking_success(request):
         })
 
     return redirect('browse_turfs')
+
+@login_required(login_url='login')
+def cancel_booking(request):
+    return render(request, 'cancel_booking.html')

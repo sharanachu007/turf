@@ -19,7 +19,9 @@
 
     <hr>
 
-    <button>Edit Profile</button>
+    <form action="{% url 'edit_profile' %}" method="GET">
+    <button type="submit">Edit Profile</button>
+    </form>
 
     <button>Change Password</button>
 
