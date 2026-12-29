@@ -25,7 +25,9 @@
             <td>6 PM - 7 PM</td>
             <td>₹1000</td>
             <td>Confirmed</td>
-            <td><button>Cancel Booking</button></td>
+            <td><form method="GET" action="{% url 'cancel_booking' %}">
+            <button type="submit">Cancel Booking</button>
+            </form></td>
         </tr>
 
         <tr>
@@ -35,7 +37,11 @@
             <td>7 AM - 8 AM</td>
             <td>₹1500</td>
             <td>Completed</td>
-            <td><button>Book Again</button></td>
+            <td>
+    <form method="GET" action="{% url 'view_slots' 'Sports Hub' %}">
+        <button type="submit">Book Again</button>
+    </form>
+</td>
         </tr>
 
         <tr>

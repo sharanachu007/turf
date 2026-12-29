@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cancel Booking</title>
+</head>
+<body>
+
+    <h2>Cancel Booking</h2>
+    <hr>
+
+    <h3>Booking Details</h3>
+
+    <p>Booking ID: BK001</p>
+    <p>Turf Name: Green Arena</p>
+    <p>Booking Date: 25-12-2026</p>
+    <p>Time Slot: 6 PM - 7 PM</p>
+    <p>Amount Paid: ₹1000</p>
+
+    <hr>
+
+    <form onsubmit="return cancelBooking()">
+
+        <label>Reason for Cancellation:</label>
+
+        <select name="reason" required>
+            <option value="">Select Reason</option>
+            <option>Personal Reasons</option>
+            <option>Bad Weather</option>
+            <option>Booked Wrong Time Slot</option>
+            <option>Other Reasons</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit" id="cancel_button">
+            Confirm Cancellation
+        </button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <a href="{% url 'my_bookings' %}">
+        Back to My Bookings
+    </a>
+
+    <script>
+        function cancelBooking() {
+            if (confirm("Are you sure you want to cancel?")) {
+                document.getElementById("message").innerText =
+                    "Demo booking cancelled successfully!";
+
+                document.getElementById("cancel_button").disabled = true;
+            }
+
+            return false;
+        }
+    </script>
+
+</body>
+</html>
