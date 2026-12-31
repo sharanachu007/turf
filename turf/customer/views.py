@@ -4,6 +4,7 @@ from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.contrib import messages
+from authentication.models import Turf
 
 # Create your views here.
 
@@ -64,7 +65,15 @@ def my_profile(request):
 
 @login_required(login_url='login')
 def browse_turfs(request):
-    return render(request, 'browse_turfs.html')
+
+    turfs = Turf.objects.filter(
+        approval_status='approved',
+        is_active=True
+    ).order_by('-created_at')
+
+    return render(request, 'browse_turfs.html', {
+        'turfs': turfs
+    })
 
 @login_required(login_url='login')
 def dashboard(request):

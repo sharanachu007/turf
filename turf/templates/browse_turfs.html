@@ -7,40 +7,41 @@
 
     <h2>Available Turfs</h2>
 
-    <h3>Green Arena</h3>
-    <p>Location: Aluva</p>
-    <p>Sport: Football</p>
-    <p>Price: ₹1000 per hour</p>
-    <form action="{% url 'view_slots' 'Green Arena' %}" method="GET">
-    <button type="submit">View Slots</button>
-    </form>
+    {% for turf in turfs %}
 
+        <div>
 
-    <hr>
+            <h3>{{ turf.name }}</h3>
 
-    <h3>Sports Hub</h3>
-    <p>Location: Kakkanad</p>
-    <p>Sport: Cricket</p>
-    <p>Price: ₹1500 per hour</p>
-    <form action="{% url 'view_slots' 'Sports Hub' %}" method="GET">
-    <button type="submit">View Slots</button>
-    </form>
-    
+            <p>Location: {{ turf.location }}</p>
 
-    <hr>
+            <p>Sport: {{ turf.sport }}</p>
 
-    <h3>Goal Arena</h3>
-    <p>Location: Edappally</p>
-    <p>Sport: Football</p>
-    <p>Price: ₹1200 per hour</p>
-    <form action="{% url 'view_slots' 'Goal Arena' %}" method="GET">
-    <button type="submit">View Slots</button>
-    </form>
-   
+            <p>Description: {{ turf.description }}</p>
 
-    <br><br>
+            <p>Price: ₹{{ turf.price }} per hour</p>
 
-    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+            <p>Opening Time: {{ turf.opening_time|time:"h:i A" }}</p>
+
+            <p>Closing Time: {{ turf.closing_time|time:"h:i A" }}</p>
+
+            <form action="{% url 'view_slots' turf.name %}" method="GET">
+                <button type="submit">View Slots</button>
+            </form>
+
+        </div>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No turfs available at the moment.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}">
+        Back to Dashboard
+    </a>
 
 </body>
 </html>
