@@ -31,7 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'authentication',
+    'authentication','customer','booking','Turf_management','slot_management','payment','reviews','report_analysis',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

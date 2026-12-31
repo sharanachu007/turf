@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Turfs</title>
+</head>
+
+<body>
+
+    <h2>Manage Turfs</h2>
+
+    {% for message in messages %}
+        <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Turf Name</th>
+            <th>Owner</th>
+            <th>Location</th>
+            <th>Sport</th>
+            <th>Price per Hour</th>
+            <th>Total Slots</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for turf in turfs %}
+
+        <tr>
+            <td>{{ turf.name }}</td>
+            <td>{{ turf.owner.username }}</td>
+            <td>{{ turf.location }}</td>
+            <td>{{ turf.sport }}</td>
+            <td>₹{{ turf.price }}</td>
+            <td>{{ turf.slots.count }}</td>
+
+            <td>
+                {{ turf.get_approval_status_display }}
+            </td>
+
+            <td>
+
+                {% if turf.approval_status == 'pending' %}
+
+                <form method="POST"
+                      action="{% url 'approve_turf' turf.id %}">
+
+                    {% csrf_token %}
+                    <button type="submit">Approve</button>
+
+                </form>
+
+                <form method="POST"
+                      action="{% url 'reject_turf' turf.id %}">
+
+                    {% csrf_token %}
+                    <button type="submit">Reject</button>
+
+                </form>
+
+                {% else %}
+
+                    {{ turf.get_approval_status_display }}
+
+                {% endif %}
+
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="8">No turfs available</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="{% url 'admin_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</body>
+</html>

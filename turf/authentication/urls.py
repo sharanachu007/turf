@@ -1,10 +1,10 @@
 from django.urls import path
-from authentication.views import register, login_view, dashboard, logout_view
+from . import views
 
 urlpatterns = [
-    path('register/', register, name='register'), 
-    path('login/', login_view, name='login'),
-    path('dashboard/', dashboard, name='dashboard'),
-    path('logout/', logout_view, name='logout'),
+    path('', views.login_view),
+    path('register/', views.register, name='register'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
+    path('change-password/', views.change_password, name='change_password'),
 ]
-      

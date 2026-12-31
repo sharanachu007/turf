@@ -13,7 +13,9 @@
 
     <button>Manage Users</button>
     <button>Manage Turf Owners</button>
-    <button>Manage Turfs</button>
+    <form action="{% url 'admin_manage_turfs' %}" method="GET">
+    <button type="submit">Manage Turfs</button>
+    </form>
     <button>Manage Bookings</button>
     <button>Manage Payments</button>
     <button>View Reports</button>

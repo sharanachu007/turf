@@ -4,6 +4,13 @@
     <title>My Profile</title>
 </head>
 <body>
+    {% if messages %}
+    {% for message in messages %}
+        <p style="color: green;">
+            {{ message }}
+        </p>
+    {% endfor %}
+    {% endif %}
 
     <h2>My Profile</h2>
 
