@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from authentication.views import  register, login_view, dashboard, logout_view, owner_dashboard, add_turf, manage_turf,manage_slots, admin_dashboard, browse_turfs,my_bookings, weekend_challenge, notifications, my_profile, view_slots,booking_confirmation,payment,booking_success,cancel_booking,edit_profile
+from authentication.views import  change_password, register, login_view, dashboard, logout_view, owner_dashboard, add_turf, manage_turf,manage_slots, admin_dashboard, browse_turfs,my_bookings, weekend_challenge, notifications, my_profile, view_slots,booking_confirmation,payment,booking_success,cancel_booking,edit_profile
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -41,4 +41,5 @@ urlpatterns = [
     path('booking-success/', booking_success, name='booking_success'),
     path('cancel-booking/', cancel_booking, name='cancel_booking'),
     path('edit-profile/', edit_profile, name='edit_profile'),
+    path('change-password/', change_password, name='change_password'),
 ]

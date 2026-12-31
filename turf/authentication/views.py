@@ -7,6 +7,8 @@ from .models import Profile
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.contrib import messages
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth import update_session_auth_hash
 
 
 
@@ -196,6 +198,30 @@ def edit_profile(request):
         return redirect('my_profile')
 
     return render(request, 'edit_profile.html')
+
+@login_required(login_url='login')
+def change_password(request):
+
+    if request.method == 'POST':
+
+        form = PasswordChangeForm(request.user, request.POST)
+
+        if form.is_valid():
+
+            user = form.save()
+
+            update_session_auth_hash(request, user)
+
+            messages.success(request, 'Password changed successfully')
+
+            return redirect('my_profile')
+
+    else:
+        form = PasswordChangeForm(request.user)
+
+    return render(request, 'change_password.html', {
+        'form': form
+    })
 
 
 @login_required(login_url='login')

@@ -23,7 +23,9 @@
     <button type="submit">Edit Profile</button>
     </form>
 
-    <button>Change Password</button>
+    <form action="{% url 'change_password' %}" method="GET">
+        <button type="submit">Change Password</button>
+    </form>
 
     <br><br>
 
