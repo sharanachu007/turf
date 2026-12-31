@@ -7,48 +7,95 @@
 
     <h2>Add New Turf</h2>
 
-    <form>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% for message in messages %}
+        <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <h3>Turf Details</h3>
+
         <label>Turf Name:</label>
-        <input type="text" placeholder="Enter turf name">
+        <input type="text" name="name" required>
         <br><br>
 
         <label>Location:</label>
-        <input type="text" placeholder="Enter location">
+        <input type="text" name="location" required>
         <br><br>
 
         <label>Sport Type:</label>
-        <select>
-            <option>Football</option>
-            <option>Cricket</option>
-            <option>Badminton</option>
+        <select name="sport" required>
+            <option value="Football">Football</option>
+            <option value="Cricket">Cricket</option>
+            <option value="Badminton">Badminton</option>
         </select>
         <br><br>
 
-        <label>Price per Hour:</label>
-        <input type="number" placeholder="Enter price">
+        <label>Description:</label>
+        <textarea name="description"></textarea>
         <br><br>
 
+        <hr>
+
+        <h3>Time Slot Configuration</h3>
+
         <label>Opening Time:</label>
-        <input type="time">
+        <input type="time" name="opening_time" required>
         <br><br>
 
         <label>Closing Time:</label>
-        <input type="time">
+        <input type="time" name="closing_time" required>
         <br><br>
 
-        <label>Turf Image:</label>
-        <input type="file" accept="image/*">
+        <label>Slot Duration:</label>
+        <select name="slot_duration" required>
+            <option value="30">30 Minutes</option>
+            <option value="60" selected>1 Hour</option>
+            <option value="120">2 Hours</option>
+        </select>
         <br><br>
 
-        <label>Description:</label>
-        <textarea></textarea>
+        <hr>
+
+        <h3>Normal Pricing</h3>
+
+        <label>Price per Hour (Rs.):</label>
+        <input type="number" name="price"
+               min="1" step="0.01" required>
         <br><br>
 
-        <button type="button">Add Turf</button>
+        <hr>
+
+        <h3>Peak Hour Pricing (Optional)</h3>
+
+        <label>Peak Starting Time:</label>
+        <input type="time" name="peak_start_time">
+        <br><br>
+
+        <label>Peak Ending Time:</label>
+        <input type="time" name="peak_end_time">
+        <br><br>
+
+        <label>Peak Price per Hour (Rs.):</label>
+        <input type="number" name="peak_price"
+               min="1" step="0.01">
+        <br><br>
+
+        <button type="submit">Add Turf</button>
+
     </form>
 
     <br>
-    <a href="{% url 'owner_dashboard' %}">Back to Dashboard</a>
+
+    <a href="{% url 'owner_dashboard' %}">
+        Back to Dashboard
+    </a>
 
 </body>
 </html>

@@ -1,9 +1,13 @@
+from datetime import datetime, timedelta, date
+from decimal import Decimal, InvalidOperation
+from django.utils.dateparse import parse_time
+from django.db import transaction
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login as auth_login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout as auth_logout
-from .models import Profile
+from .models import Profile, Turf, TimeSlot
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.contrib import messages
@@ -99,12 +103,208 @@ def owner_dashboard(request):
     return render(request, 'owner_dashboard.html')
 
 @login_required(login_url='login')
+@login_required(login_url='login')
 def add_turf(request):
-    if not Profile.objects.filter(user=request.user, role='owner').exists():
+
+    if not Profile.objects.filter(
+        user=request.user, role='owner'
+    ).exists():
         return redirect('dashboard')
 
-    return render(request, 'add_turf.html')
+    if request.method == 'POST':
 
+        try:
+
+            name = request.POST.get('name', '').strip()
+            location = request.POST.get('location', '').strip()
+            sport = request.POST.get('sport')
+            description = request.POST.get('description', '')
+
+            price = Decimal(request.POST.get('price', ''))
+
+            opening_time = parse_time(
+                request.POST.get('opening_time', '')
+            )
+
+            closing_time = parse_time(
+                request.POST.get('closing_time', '')
+            )
+
+            slot_duration = int(
+                request.POST.get('slot_duration', '60')
+            )
+
+            peak_start_time = parse_time(
+                request.POST.get('peak_start_time', '')
+            )
+
+            peak_end_time = parse_time(
+                request.POST.get('peak_end_time', '')
+            )
+
+            peak_price_value = request.POST.get('peak_price', '')
+
+            peak_price = (
+                Decimal(peak_price_value)
+                if peak_price_value else None
+            )
+
+            # Validate turf details
+
+            if not name or not location:
+                raise ValueError('Enter turf name and location')
+
+            if sport not in ['Football', 'Cricket', 'Badminton']:
+                raise ValueError('Select a valid sport')
+
+            if not price.is_finite() or price < 1:
+                raise ValueError('Enter a valid normal price')
+
+            if slot_duration not in [30, 60, 120]:
+                raise ValueError('Invalid slot duration')
+
+            if not opening_time or not closing_time:
+                raise ValueError('Enter valid opening and closing times')
+
+            if opening_time == closing_time:
+                raise ValueError('Opening and closing times cannot be equal')
+
+            # Convert times into datetime values
+
+            start = datetime.combine(date.today(), opening_time)
+            end = datetime.combine(date.today(), closing_time)
+
+            # Support overnight turfs
+
+            if end < start:
+                end += timedelta(days=1)
+
+            duration = timedelta(minutes=slot_duration)
+
+            if (end - start) % duration:
+                raise ValueError(
+                    'Operating hours must match the selected slot duration'
+                )
+
+            # Validate optional peak-hour pricing
+
+            peak_fields = [
+                peak_start_time is not None,
+                peak_end_time is not None,
+                peak_price is not None
+            ]
+
+            peak_start = None
+            peak_end = None
+
+            if any(peak_fields):
+
+                if not all(peak_fields):
+                    raise ValueError('Complete all peak-hour fields')
+
+                if not peak_price.is_finite() or peak_price < 1:
+                    raise ValueError('Enter a valid peak price')
+
+                peak_start = datetime.combine(
+                    date.today(), peak_start_time
+                )
+
+                peak_end = datetime.combine(
+                    date.today(), peak_end_time
+                )
+
+                if peak_start < start:
+                    peak_start += timedelta(days=1)
+
+                if peak_end <= peak_start:
+                    peak_end += timedelta(days=1)
+
+                if not start <= peak_start < peak_end <= end:
+                    raise ValueError(
+                        'Peak hours must be within operating hours'
+                    )
+
+                if (
+                    (peak_start - start) % duration
+                    or (peak_end - start) % duration
+                ):
+                    raise ValueError(
+                        'Peak timings must match slot boundaries'
+                    )
+
+            # Save turf and generate slots together
+
+            with transaction.atomic():
+
+                turf = Turf(
+                    owner=request.user,
+                    name=name,
+                    location=location,
+                    sport=sport,
+                    description=description,
+                    price=price,
+                    opening_time=opening_time,
+                    closing_time=closing_time,
+                    slot_duration=slot_duration,
+                    peak_start_time=peak_start_time,
+                    peak_end_time=peak_end_time,
+                    peak_price=peak_price,
+                    approval_status='pending',
+                    is_active=False
+                )
+
+                turf.full_clean()
+                turf.save()
+
+                current_time = start
+
+                while current_time + duration <= end:
+
+                    next_time = current_time + duration
+
+                    is_peak = (
+                        peak_start is not None
+                        and peak_start <= current_time < peak_end
+                    )
+
+                    hourly_price = (
+                        peak_price if is_peak else price
+                    )
+
+                    slot_price = (
+                        hourly_price * Decimal(slot_duration)
+                        / Decimal(60)
+                    ).quantize(Decimal('0.01'))
+
+                    slot = TimeSlot(
+                        turf=turf,
+                        start_time=current_time.time(),
+                        end_time=next_time.time(),
+                        price=slot_price,
+                        is_peak=is_peak,
+                        is_active=True
+                    )
+
+                    slot.full_clean()
+                    slot.save()
+
+                    current_time = next_time
+
+            messages.success(
+                request,
+                'Turf and time slots added successfully. '
+                'Waiting for admin approval.'
+            )
+
+            return redirect('add_turf')
+
+        except (ValueError, InvalidOperation, ValidationError) as e:
+
+            return render(request, 'add_turf.html', {
+                'error': str(e)
+            })
+
+    return render(request, 'add_turf.html')
 
 @login_required(login_url='login')
 def manage_turf(request):
