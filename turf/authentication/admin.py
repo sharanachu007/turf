@@ -1,6 +1,5 @@
 from django.contrib import admin
-from .models import Turf
+from .models import Turf, TimeSlot
 
 admin.site.register(Turf)
-
-# Register your models here.
+admin.site.register(TimeSlot)
